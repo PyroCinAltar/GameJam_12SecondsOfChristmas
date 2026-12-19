@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://votsr1jvfypa"]
 
 [ext_resource type="Texture2D" uid="uid://dumcp2ujblqte" path="res://GameJam_12SecondsOfChristmas/assets/tiles/SnowTiles48x48.png" id="1_24fmp"]
-[ext_resource type="Script" uid="uid://esroxvhyyay4" path="res://LevelGenerator.gd" id="2_lxh5a"]
+[ext_resource type="Texture2D" uid="uid://bpaq3kjwfyreb" path="res://GameJam_12SecondsOfChristmas/assets/tiles/SnowBlocks48x48.png" id="2_24fmp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lxh5a"]
 texture = ExtResource("1_24fmp")
@@ -571,16 +571,24 @@ texture_region_size = Vector2i(48, 48)
 34:20/0 = 0
 35:20/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_24fmp"]
+texture = ExtResource("2_24fmp")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+
 [sub_resource type="TileSet" id="TileSet_24fmp"]
 tile_size = Vector2i(48, 48)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_lxh5a")
+sources/2 = SubResource("TileSetAtlasSource_24fmp")
 
 [node name="Node2D" type="Node2D" unique_id=1291448043]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=957188719]
 tile_set = SubResource("TileSet_24fmp")
-script = ExtResource("2_lxh5a")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1297132991]
 zoom = Vector2(0.25, 0.25)
