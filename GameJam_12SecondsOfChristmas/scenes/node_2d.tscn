@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bpaq3kjwfyreb" path="res://GameJam_12SecondsOfChristmas/assets/tiles/SnowBlocks48x48.png" id="2_24fmp"]
 [ext_resource type="Texture2D" uid="uid://k80n8qvakycd" path="res://GameJam_12SecondsOfChristmas/assets/tiles/SnowyTiles.png" id="2_lxh5a"]
 [ext_resource type="Script" uid="uid://bx76csrx03rkk" path="res://GameJam_12SecondsOfChristmas/scripts/LevelGenerator.gd" id="4_t0bin"]
+[ext_resource type="Script" uid="uid://bqpwovyvva6gm" path="res://GameJam_12SecondsOfChristmas/scripts/Player.gd" id="5_k27jh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lxh5a"]
 texture = ExtResource("1_24fmp")
@@ -599,10 +600,27 @@ sources/0 = SubResource("TileSetAtlasSource_lxh5a")
 sources/2 = SubResource("TileSetAtlasSource_24fmp")
 sources/1 = SubResource("TileSetAtlasSource_t0bin")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_87i5j"]
+size = Vector2(24, 36)
+
 [node name="Node2D" type="Node2D" unique_id=1291448043]
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=957188719]
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=957188719 node_paths=PackedStringArray("player")]
 tile_set = SubResource("TileSet_24fmp")
 script = ExtResource("4_t0bin")
+player = NodePath("../Player")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1297132991]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=2049972163]
+script = ExtResource("5_k27jh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=111186038]
+shape = SubResource("RectangleShape2D_87i5j")
+
+[node name="ColorRect" type="ColorRect" parent="Player" unique_id=1716274460]
+offset_left = -12.0
+offset_top = -18.0
+offset_right = 12.0
+offset_bottom = 18.0
+color = Color(1, 0, 0, 1)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1297132991]

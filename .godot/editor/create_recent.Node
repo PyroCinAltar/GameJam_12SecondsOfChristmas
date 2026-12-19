@@ -1,8 +1,9 @@
+ColorRect
+CollisionShape2D
+CharacterBody2D
 Camera2D
 TileMapLayer
 AnimatedSprite2D
-CharacterBody2D
 TextureRect
-CollisionShape2D
 Sprite2D
 StaticBody2D
