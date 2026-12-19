@@ -2,16 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://dumcp2ujblqte" path="res://GameJam_12SecondsOfChristmas/assets/tiles/SnowTiles48x48.png" id="1_24fmp"]
 [ext_resource type="Texture2D" uid="uid://bpaq3kjwfyreb" path="res://GameJam_12SecondsOfChristmas/assets/tiles/SnowBlocks48x48.png" id="2_24fmp"]
+[ext_resource type="Texture2D" uid="uid://k80n8qvakycd" path="res://GameJam_12SecondsOfChristmas/assets/tiles/SnowyTiles.png" id="2_lxh5a"]
+[ext_resource type="Script" uid="uid://bx76csrx03rkk" path="res://GameJam_12SecondsOfChristmas/scripts/LevelGenerator.gd" id="4_t0bin"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lxh5a"]
 texture = ExtResource("1_24fmp")
 texture_region_size = Vector2i(48, 48)
-0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
-1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
-2:0/0 = 0
-2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
 3:0/0 = 0
 3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(24, -24, 24, 24, -24, 24)
 4:0/0 = 0
@@ -44,12 +40,6 @@ texture_region_size = Vector2i(48, 48)
 33:0/0 = 0
 34:0/0 = 0
 35:0/0 = 0
-0:1/0 = 0
-0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
-1:1/0 = 0
-1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
-2:1/0 = 0
-2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
 3:1/0 = 0
 3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
 4:1/0 = 0
@@ -86,22 +76,12 @@ texture_region_size = Vector2i(48, 48)
 33:1/0 = 0
 34:1/0 = 0
 35:1/0 = 0
-0:2/0 = 0
-0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
-1:2/0 = 0
-1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
-2:2/0 = 0
-2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
 3:2/0 = 0
 3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(24, 24, -24, -24, 24, -24)
 4:2/0 = 0
 4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, 24, -24, -24, 24, -24)
 5:2/0 = 0
 5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 0.014339447, -24, 0.01433754)
-6:2/0 = 0
-6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 0.014339447, -24, 0.01433754)
-7:2/0 = 0
-7:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 0.014339447, -24, 0.01433754)
 8:2/0 = 0
 9:2/0 = 0
 10:2/0 = 0
@@ -570,6 +550,39 @@ texture_region_size = Vector2i(48, 48)
 33:20/0 = 0
 34:20/0 = 0
 35:20/0 = 0
+9:8/0 = 0
+7:2/0 = 0
+6:2/0 = 0
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+2:2/0 = 0
+1:2/0 = 0
+0:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t0bin"]
+texture = ExtResource("2_lxh5a")
+separation = Vector2i(0, 16)
+texture_region_size = Vector2i(48, 48)
+2:0/0 = 0
+3:0/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+0:1/0/physics_layer_0/polygon_0/one_way = true
+3:1/0 = 0
+1:0/0 = 0
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+0:0/0/physics_layer_0/polygon_0/one_way = true
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_24fmp"]
 texture = ExtResource("2_24fmp")
@@ -584,11 +597,12 @@ tile_size = Vector2i(48, 48)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_lxh5a")
 sources/2 = SubResource("TileSetAtlasSource_24fmp")
+sources/1 = SubResource("TileSetAtlasSource_t0bin")
 
 [node name="Node2D" type="Node2D" unique_id=1291448043]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=957188719]
 tile_set = SubResource("TileSet_24fmp")
+script = ExtResource("4_t0bin")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1297132991]
-zoom = Vector2(0.25, 0.25)

@@ -1,2 +1,3 @@
+res://LevelGenerator.gd
 res://GameJam_12SecondsOfChristmas/scenes/node_2d.tscn
-res://GameJam_12SecondsOfChristmas/scenes/MapTest.tscn
+res://GameJam_12SecondsOfChristmas/scripts/LevelGenerator.gd

@@ -6,7 +6,7 @@ extends TileMapLayer
 const CHUNK_TILES := 12
 const CELL_TILES := 4
 const RENDER_RADIUS := 2
-const SOURCE_ID := 0
+const SOURCE_ID := 1
 
 const BIOMES := [
 	{
@@ -18,14 +18,14 @@ const BIOMES := [
 	},
 	{
 		"name": "ice",
-		"min_chunks": 3.0,
+		"min_chunks": 4.0,
 		"left": Vector2i(0, 1),
 		"mid": Vector2i(0, 1),
 		"right": Vector2i(0, 1)
 	},
 	{
 		"name": "candycane",
-		"min_chunks": 6.0,
+		"min_chunks": 8.0,
 		"left": Vector2i(0, 1),
 		"mid": Vector2i(0, 1),
 		"right": Vector2i(0, 1)
@@ -109,4 +109,5 @@ func place_platform(start: Vector2i, length: int, biome: Dictionary) -> void:
 			atlas = biome["left"]
 		elif i == length - 1:
 			atlas = biome["right"]
+		print("set_cell -> pos:", start + Vector2i(i, 0), " src:", SOURCE_ID, " atlas:", atlas)
 		set_cell(start + Vector2i(i, 0), SOURCE_ID, atlas)
