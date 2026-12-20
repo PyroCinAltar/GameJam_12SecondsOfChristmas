@@ -20,6 +20,7 @@ layout_mode = 2
 metadata/_tab_index = 0
 
 [node name="List" type="ItemList" parent="Tabs/Score" unique_id=788391100]
+custom_minimum_size = Vector2(400, 300)
 layout_mode = 2
 
 [node name="Distance" type="VBoxContainer" parent="Tabs" unique_id=1485373762]
@@ -28,6 +29,7 @@ layout_mode = 2
 metadata/_tab_index = 1
 
 [node name="List" type="ItemList" parent="Tabs/Distance" unique_id=76327079]
+custom_minimum_size = Vector2(400, 300)
 layout_mode = 2
 
 [node name="Back" type="Button" parent="." unique_id=1370638778]

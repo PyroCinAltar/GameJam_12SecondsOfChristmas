@@ -19,13 +19,13 @@ func _fill(list: ItemList, board: String) -> void:
 	var res = await Talo.leaderboards.get_top_entries(board, 10)
 	if res == null:
 		list.add_item("Could not load " + board)
-		push_warning("get_top_entries failed for: " + board)
 		return
 	if res.top_entries.is_empty():
 		list.add_item("No entries yet")
 		return
 	for e in res.top_entries:
-		list.add_item("%d. %s - %d" % [e.position + 1, e.player_alias.identifier, e.score])
+		var line := "%d. %s - %d" % [e.position + 1, e.player_alias.display_name, int(e.score)]
+		list.add_item(line)
 
 func _on_back_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/menu.tscn")
