@@ -1,8 +1,0 @@
-res://GameJam_12SecondsOfChristmas/scenes/menu.tscn
-res://GameJam_12SecondsOfChristmas/scenes/MapTest.tscn
-res://GameJam_12SecondsOfChristmas/scenes/game_scene.tscn
-res://GameJam_12SecondsOfChristmas/scenes/options_menu.tscn
-res://scenes/game_scene.tscn
-res://scripts/GameManager.gd
-res://scripts/Menu.gd
-res://scripts/options_menu.gd
