@@ -1,2 +1,8 @@
 res://scenes/snow.tscn
 res://addons/talo/samples/authentication/assets/theme.tres
+<<<<<<< Updated upstream
+=======
+res://scripts/snow.gd
+res://scenes/options_menu.tscn
+res://scenes/background.tscn
+>>>>>>> Stashed changes
