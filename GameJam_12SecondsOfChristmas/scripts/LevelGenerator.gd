@@ -2,12 +2,14 @@ extends TileMapLayer
 
 @export var player: CharacterBody2D
 @export var world_seed: int = 1225
+@export var seamless_platforms: bool = true
 
 const CHUNK_W := 48
 const CHUNK_H := 27
 const CELL_W := 24
 const CELL_H := 9
 const RENDER_RADIUS := 2
+const UNLOAD_RADIUS := 5
 const SOURCE_ID := 0
 
 const BIOMES := [
@@ -45,6 +47,23 @@ func update_chunks() -> void:
 			if not generated_chunks.has(coord):
 				generate_chunk(coord)
 				generated_chunks[coord] = true
+
+	cleanup_far_chunks(center)
+
+func cleanup_far_chunks(center: Vector2i) -> void:
+	var to_remove: Array[Vector2i] = []
+	for coord: Vector2i in generated_chunks.keys():
+		if abs(coord.x - center.x) > UNLOAD_RADIUS or abs(coord.y - center.y) > UNLOAD_RADIUS:
+			clear_chunk(coord)
+			to_remove.append(coord)
+	for coord in to_remove:
+		generated_chunks.erase(coord)
+
+func clear_chunk(chunk_coord: Vector2i) -> void:
+	var base_tile := Vector2i(chunk_coord.x * CHUNK_W, chunk_coord.y * CHUNK_H)
+	for x in range(CHUNK_W):
+		for y in range(CHUNK_H):
+			erase_cell(base_tile + Vector2i(x, y))
 
 func get_biome_for_distance(dist: float, rng: RandomNumberGenerator) -> Dictionary:
 	var blended := dist + rng.randf_range(-0.3, 0.3)
@@ -89,11 +108,19 @@ func generate_chunk(chunk_coord: Vector2i) -> void:
 				place_block_row(cell_origin + Vector2i(start_x, snap_y), count, y_off)
 
 func place_block_row(start: Vector2i, block_count: int, y_offset: int) -> void:
-	for b in range(block_count):
-		var block_origin := start + Vector2i(b * 3, 0)
-		for dx in range(3):
-			for dy in range(3):
-				set_cell(block_origin + Vector2i(dx, dy), SOURCE_ID, Vector2i(dx, dy + y_offset))
+	var total_cols := block_count * 3
+	for col in range(total_cols):
+		var src_x := col % 3
+		if seamless_platforms:
+			if col == 0:
+				src_x = 0
+			elif col == total_cols - 1:
+				src_x = 2
+			else:
+				src_x = 1
+
+		for dy in range(3):
+			set_cell(start + Vector2i(col, dy), SOURCE_ID, Vector2i(src_x, dy + y_offset))
 
 func place_diamond(start: Vector2i, y_offset: int) -> void:
 	for dx in range(2):

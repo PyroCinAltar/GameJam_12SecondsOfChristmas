@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://votsr1jvfypa"]
 
 [ext_resource type="Texture2D" uid="uid://dumcp2ujblqte" path="res://GameJam_12SecondsOfChristmas/assets/tiles/SnowTiles48x48.png" id="1_24fmp"]
+[ext_resource type="Script" uid="uid://ydmwbgq0kit7" path="res://GameJam_12SecondsOfChristmas/scenes/GameManager.gd" id="1_sasny"]
 [ext_resource type="Texture2D" uid="uid://bpaq3kjwfyreb" path="res://GameJam_12SecondsOfChristmas/assets/tiles/SnowBlocks48x48.png" id="2_24fmp"]
 [ext_resource type="Texture2D" uid="uid://k80n8qvakycd" path="res://GameJam_12SecondsOfChristmas/assets/tiles/SnowyTiles.png" id="2_lxh5a"]
 [ext_resource type="Script" uid="uid://bx76csrx03rkk" path="res://GameJam_12SecondsOfChristmas/scripts/LevelGenerator.gd" id="4_t0bin"]
@@ -641,6 +642,7 @@ sources/1 = SubResource("TileSetAtlasSource_t0bin")
 size = Vector2(24, 36)
 
 [node name="Node2D" type="Node2D" unique_id=1291448043]
+script = ExtResource("1_sasny")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=957188719 node_paths=PackedStringArray("player")]
 scale = Vector2(0.333, 0.333)
