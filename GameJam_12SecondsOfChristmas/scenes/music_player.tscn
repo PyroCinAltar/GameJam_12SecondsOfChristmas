@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://du5ammxr2oyr7"]
+
+[ext_resource type="Script" uid="uid://drr4gi7kvs2ya" path="res://GameJam_12SecondsOfChristmas/scripts/music_player.gd" id="1_bdtws"]
+
+[node name="MusicPlayer" type="Node" unique_id=346817302]
+script = ExtResource("1_bdtws")
+
+[node name="Player" type="AudioStreamPlayer" parent="." unique_id=1871193323]

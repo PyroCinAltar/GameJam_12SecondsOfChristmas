@@ -1,9 +1,10 @@
+AudioStreamPlayer
+Node
 Button
 VBoxContainer
 MarginContainer
 Label
 Timer
-Node
 CanvasLayer
 ColorRect
 CollisionShape2D

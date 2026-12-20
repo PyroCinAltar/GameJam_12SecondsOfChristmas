@@ -37,3 +37,6 @@ func end_round() -> void:
 	if game_over_label:
 		game_over_label.text = "TIME'S UP!\nFurthest Distance: %dm\nPress R to Restart" % int(max_distance)
 		game_over_label.visible = true
+
+func _ready():
+	Music.play_game_music()
