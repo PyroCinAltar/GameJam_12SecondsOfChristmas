@@ -1,3 +1,7 @@
+Label
+Timer
+Node
+CanvasLayer
 ColorRect
 CollisionShape2D
 CharacterBody2D

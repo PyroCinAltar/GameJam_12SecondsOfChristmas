@@ -641,8 +641,12 @@ sources/1 = SubResource("TileSetAtlasSource_t0bin")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_87i5j"]
 size = Vector2(24, 36)
 
-[node name="Node2D" type="Node2D" unique_id=1291448043]
+[node name="Node2D" type="Node2D" unique_id=1291448043 node_paths=PackedStringArray("player", "timer_label", "distance_label", "game_over_label")]
 script = ExtResource("1_sasny")
+player = NodePath("Player")
+timer_label = NodePath("CanvasLayer/TimerLabel")
+distance_label = NodePath("CanvasLayer/DistanceLabel")
+game_over_label = NodePath("CanvasLayer/GameOverLabel")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=957188719 node_paths=PackedStringArray("player")]
 scale = Vector2(0.333, 0.333)
@@ -665,3 +669,46 @@ color = Color(1, 0, 0, 1)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1297132991]
 zoom = Vector2(0.5, 0.5)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=800356659]
+
+[node name="TimerLabel" type="Label" parent="CanvasLayer" unique_id=652217459]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 20.0
+offset_right = 20.0
+offset_bottom = 43.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "12.00"
+horizontal_alignment = 1
+
+[node name="DistanceLabel" type="Label" parent="CanvasLayer" unique_id=45362592]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 64.0
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Distance: 0m"
+
+[node name="GameOverLabel" type="Label" parent="CanvasLayer" unique_id=1398335805]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
