@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1797733514
+::res://::1797737426
 ::res://GameJam_12SecondsOfChristmas/::1797648108
 icon.svg::CompressedTexture2D::6587461832994827358::1793541686::1797134960::1::::<><><>0<>0<>e2e90f6b9c912b9f30489c2c825def1b<>res://.godot/imported/icon.svg-579a8080d06eb6a78e8b57f5350e34ab.ctex::
 PROJECTSETTINGS.MD::TextFile::-1::1797135302::0::1::::<><><>0<>0<><>::
@@ -9,10 +9,11 @@ README.md::TextFile::-1::1797647784::0::1::::<><><>0<>0<><>::
 SnowBlocks48x48.png::CompressedTexture2D::3440275352521152605::1797709622::1797709622::1::::<><><>0<>0<>f1d01134c1d9cb8500d14d1649e1e089<>res://.godot/imported/SnowBlocks48x48.png-f9df16a9ffaf754a3b0c89fd6e800cfb.ctex::
 SnowTiles48x48.png::CompressedTexture2D::8587961127220023378::1797708427::1797708427::1::::<><><>0<>0<>37b5e368003ac6cf3dc80247220d9496<>res://.godot/imported/SnowTiles48x48.png-26948afb10c3e3091c41b7c4bf382a3a.ctex::
 SnowyTiles.png::CompressedTexture2D::771555801346211863::1796999167::1796999168::1::::<><><>0<>0<>eaff0e8ab7854415dc3c6f504a26ea1b<>res://.godot/imported/SnowyTiles.png-ac61de5b9211823e6abe78eec815e888.ctex::
-::res://GameJam_12SecondsOfChristmas/scenes/::1797732075
+::res://GameJam_12SecondsOfChristmas/scenes/::1797736975
+GameManager.gd::GDScript::1691493334507016614::1797736975::0::1::::<>Node2D<><>0<>0<><>::
 MapTest.tscn::PackedScene::3926110789244821058::1797709672::0::1::::<><><>0<>0<><>::uid://k80n8qvakycd::::res://GameJam_12SecondsOfChristmas/assets/tiles/SnowyTiles.png<>uid://bpaq3kjwfyreb::::res://GameJam_12SecondsOfChristmas/assets/tiles/SnowBlocks48x48.png<>uid://c04asfilstpec::::res://GameJam_12SecondsOfChristmas/icon.svg<>uid://ivani4da2bg::::res://GameJam_12SecondsOfChristmas/scripts/character_body_2d.gd
-node_2d.tscn::PackedScene::1504053705607441782::1797732075::0::1::::<><><>0<>0<><>::uid://dumcp2ujblqte::::res://GameJam_12SecondsOfChristmas/assets/tiles/SnowTiles48x48.png<>uid://ydmwbgq0kit7::::res://GameJam_12SecondsOfChristmas/scenes/GameManager.gd<>uid://bpaq3kjwfyreb::::res://GameJam_12SecondsOfChristmas/assets/tiles/SnowBlocks48x48.png<>uid://k80n8qvakycd::::res://GameJam_12SecondsOfChristmas/assets/tiles/SnowyTiles.png<>uid://bx76csrx03rkk::::res://GameJam_12SecondsOfChristmas/scripts/LevelGenerator.gd<>uid://bqpwovyvva6gm::::res://GameJam_12SecondsOfChristmas/scripts/Player.gd
-::res://GameJam_12SecondsOfChristmas/scripts/::1797732075
+node_2d.tscn::PackedScene::1504053705607441782::1797736975::0::1::::<><><>0<>0<><>::uid://dumcp2ujblqte::::res://GameJam_12SecondsOfChristmas/assets/tiles/SnowTiles48x48.png<>uid://ydmwbgq0kit7::::res://GameJam_12SecondsOfChristmas/scenes/GameManager.gd<>uid://bpaq3kjwfyreb::::res://GameJam_12SecondsOfChristmas/assets/tiles/SnowBlocks48x48.png<>uid://k80n8qvakycd::::res://GameJam_12SecondsOfChristmas/assets/tiles/SnowyTiles.png<>uid://bx76csrx03rkk::::res://GameJam_12SecondsOfChristmas/scripts/LevelGenerator.gd<>uid://bqpwovyvva6gm::::res://GameJam_12SecondsOfChristmas/scripts/Player.gd
+::res://GameJam_12SecondsOfChristmas/scripts/::1797736975
 character_body_2d.gd::GDScript::17790775364228708::1797134157::0::1::::<>CharacterBody2D<><>0<>0<><>::
-LevelGenerator.gd::GDScript::4068710946622850226::1797732075::0::1::::<>TileMapLayer<><>0<>0<><>::
+LevelGenerator.gd::GDScript::4068710946622850226::1797736975::0::1::::<>TileMapLayer<><>0<>0<><>::
 Player.gd::GDScript::3541769764215948612::1797725031::0::1::::<>CharacterBody2D<><>0<>0<><>::
