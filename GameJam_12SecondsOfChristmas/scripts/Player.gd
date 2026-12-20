@@ -14,11 +14,11 @@ func _physics_process(delta: float) -> void:
 		coyote_timer -= delta
 		velocity += get_gravity() * delta
 
-	if Input.is_action_just_pressed("ui_accept") and coyote_timer > 0.0:
+	if Input.is_action_just_pressed("ui_up") and coyote_timer > 0.0:
 		velocity.y = JUMP_VELOCITY
 		coyote_timer = 0.0
 
-	if Input.is_action_just_released("ui_accept") and velocity.y < 0.0:
+	if Input.is_action_just_released("ui_up") and velocity.y < 0.0:
 		velocity.y *= 0.5
 
 	if Input.is_action_pressed("ui_down") and is_on_floor():
