@@ -3,33 +3,17 @@ extends TileMapLayer
 @export var player: CharacterBody2D
 @export var world_seed: int = 1225
 
-const CHUNK_TILES := 12
-const CELL_TILES := 4
+const CHUNK_W := 48
+const CHUNK_H := 27
+const CELL_W := 24
+const CELL_H := 9
 const RENDER_RADIUS := 2
-const SOURCE_ID := 1
+const SOURCE_ID := 0
 
 const BIOMES := [
-	{
-		"name": "snow",
-		"min_chunks": 0.0,
-		"left": Vector2i(0, 0),
-		"mid": Vector2i(0, 0),
-		"right": Vector2i(0, 0)
-	},
-	{
-		"name": "ice",
-		"min_chunks": 4.0,
-		"left": Vector2i(0, 1),
-		"mid": Vector2i(0, 1),
-		"right": Vector2i(0, 1)
-	},
-	{
-		"name": "candycane",
-		"min_chunks": 8.0,
-		"left": Vector2i(0, 1),
-		"mid": Vector2i(0, 1),
-		"right": Vector2i(0, 1)
-	}
+	{ "name": "snow", "min_chunks": 0.0, "y_offset": 0 },
+	{ "name": "ice", "min_chunks": 2.0, "y_offset": 4 },
+	{ "name": "candycane", "min_chunks": 4.0, "y_offset": 4 }
 ]
 
 var generated_chunks := {}
@@ -49,8 +33,8 @@ func _process(_delta: float) -> void:
 func world_to_chunk(world_pos: Vector2) -> Vector2i:
 	var tile_pos := local_to_map(to_local(world_pos))
 	return Vector2i(
-		floori(float(tile_pos.x) / CHUNK_TILES),
-		floori(float(tile_pos.y) / CHUNK_TILES)
+		floori(float(tile_pos.x) / CHUNK_W),
+		floori(float(tile_pos.y) / CHUNK_H)
 	)
 
 func update_chunks() -> void:
@@ -63,51 +47,55 @@ func update_chunks() -> void:
 				generated_chunks[coord] = true
 
 func get_biome_for_distance(dist: float, rng: RandomNumberGenerator) -> Dictionary:
-	var blended_dist := dist + rng.randf_range(-0.4, 0.4)
+	var blended := dist + rng.randf_range(-0.3, 0.3)
 	var chosen := BIOMES[0]
-	for biome in BIOMES:
-		if blended_dist >= biome["min_chunks"]:
-			chosen = biome
+	for b in BIOMES:
+		if blended >= b["min_chunks"]:
+			chosen = b
 	return chosen
 
 func generate_chunk(chunk_coord: Vector2i) -> void:
 	if chunk_coord == Vector2i.ZERO:
-		var start_biome := BIOMES[0]
-		place_platform(Vector2i(-3, 2), 6, start_biome)
-		place_platform(Vector2i(-6, -2), 3, start_biome)
-		place_platform(Vector2i(3, -2), 3, start_biome)
-		place_platform(Vector2i(-2, 6), 4, start_biome)
+		place_block_row(Vector2i(-6, 3), 4, 0)
+		place_block_row(Vector2i(-18, -6), 3, 0)
+		place_block_row(Vector2i(9, -6), 3, 0)
+		place_diamond(Vector2i(-1, 12), 0)
 		return
 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(Vector2i(chunk_coord.x + world_seed, chunk_coord.y - world_seed))
 
-	var dist_from_origin := Vector2(chunk_coord).length()
-	var biome := get_biome_for_distance(dist_from_origin, rng)
-	var base_tile := chunk_coord * CHUNK_TILES
-	var cells_per_side := CHUNK_TILES / CELL_TILES
+	var dist := Vector2(chunk_coord).length()
+	var biome := get_biome_for_distance(dist, rng)
+	var y_off: int = biome["y_offset"]
+	var base_tile := Vector2i(chunk_coord.x * CHUNK_W, chunk_coord.y * CHUNK_H)
 
-	for gx in range(cells_per_side):
-		for gy in range(cells_per_side):
-			if dist_from_origin > 2.0 and rng.randf() < 0.15:
+	for gx in range(2):
+		for gy in range(3):
+			if dist > 1.0 and rng.randf() < 0.2:
 				continue
 
-			var max_len := 4 if dist_from_origin < 4.0 else 3
-			var min_len := 3 if dist_from_origin < 3.0 else 2
-			var plat_len := rng.randi_range(min_len, max_len)
+			var cell_origin := base_tile + Vector2i(gx * CELL_W, gy * CELL_H)
+			var snap_y := 0 if rng.randf() < 0.5 else 3
 
-			var jitter_x := rng.randi_range(0, max(0, CELL_TILES - plat_len))
-			var jitter_y := rng.randi_range(0, CELL_TILES - 2)
+			if rng.randf() < 0.22:
+				var d_x := rng.randi_range(1, 6) * 3
+				place_diamond(cell_origin + Vector2i(d_x, snap_y), y_off)
+			else:
+				var max_blocks := 5 if dist < 2.5 else 4
+				var count := rng.randi_range(2, max_blocks)
+				var max_col := (CELL_W / 3) - count
+				var start_x := rng.randi_range(0, max_col) * 3
+				place_block_row(cell_origin + Vector2i(start_x, snap_y), count, y_off)
 
-			var start_tile := base_tile + Vector2i(gx * CELL_TILES + jitter_x, gy * CELL_TILES + jitter_y)
-			place_platform(start_tile, plat_len, biome)
+func place_block_row(start: Vector2i, block_count: int, y_offset: int) -> void:
+	for b in range(block_count):
+		var block_origin := start + Vector2i(b * 3, 0)
+		for dx in range(3):
+			for dy in range(3):
+				set_cell(block_origin + Vector2i(dx, dy), SOURCE_ID, Vector2i(dx, dy + y_offset))
 
-func place_platform(start: Vector2i, length: int, biome: Dictionary) -> void:
-	for i in range(length):
-		var atlas: Vector2i = biome["mid"]
-		if i == 0:
-			atlas = biome["left"]
-		elif i == length - 1:
-			atlas = biome["right"]
-		print("set_cell -> pos:", start + Vector2i(i, 0), " src:", SOURCE_ID, " atlas:", atlas)
-		set_cell(start + Vector2i(i, 0), SOURCE_ID, atlas)
+func place_diamond(start: Vector2i, y_offset: int) -> void:
+	for dx in range(2):
+		for dy in range(3):
+			set_cell(start + Vector2i(dx, dy), SOURCE_ID, Vector2i(3 + dx, dy + y_offset))
