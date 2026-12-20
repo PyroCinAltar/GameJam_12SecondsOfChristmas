@@ -4,3 +4,9 @@ res://scenes/MapTest.tscn
 res://scenes/game_scene.tscn
 res://scripts/Menu.gd
 res://scripts/options_menu.gd
+res://addons/talo/settings.cfg
+res://leaderboard.gd
+res://scripts/leaderboard_menu.gd
+res://scenes/leaderboard_menu.tscn
+res://scripts/GameManager.gd
+res://scripts/character_body_2d.gd

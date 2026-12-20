@@ -1,7 +1,11 @@
+LineEdit
+Button
+ItemList
+VBoxContainer
+TabContainer
+Control
 AudioStreamPlayer
 Node
-Button
-VBoxContainer
 MarginContainer
 Label
 Timer
@@ -9,7 +13,3 @@ CanvasLayer
 ColorRect
 CollisionShape2D
 CharacterBody2D
-Camera2D
-TileMapLayer
-AnimatedSprite2D
-TextureRect

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dfqs6taqrvyx7"]
+
+[ext_resource type="Script" uid="uid://cpq6j4ienktut" path="res://scripts/leaderboard_menu.gd" id="1_7g4il"]
+
+[node name="LeaderboardMenu" type="Control" unique_id=1460042464]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_7g4il")
+
+[node name="Tabs" type="TabContainer" parent="." unique_id=258882566]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 40.0
+current_tab = 0
+
+[node name="Score" type="VBoxContainer" parent="Tabs" unique_id=1085511372]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="List" type="ItemList" parent="Tabs/Score" unique_id=788391100]
+layout_mode = 2
+
+[node name="Distance" type="VBoxContainer" parent="Tabs" unique_id=1485373762]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="List" type="ItemList" parent="Tabs/Distance" unique_id=76327079]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="." unique_id=1370638778]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Back"
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

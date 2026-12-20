@@ -1,11 +1,13 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1797798124
+::res://::1797799664
 icon.svg::CompressedTexture2D::6587461832994827358::1797797773::1797797777::1::::<><><>0<>0<>3ffc47f654b631c4a65415ade2523f5e<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 PROJECTSETTINGS.MD::TextFile::-1::1797797773::0::1::::<><><>0<>0<><>::
 README.md::TextFile::-1::1797797773::0::1::::<><><>0<>0<><>::
+leaderboard.gd::GDScript::8143156934482794938::1797799631::0::1::::<>Node<><>0<>0<><>::
 ::res://addons/::1797798124
-::res://addons/talo/::1797798129
+::res://addons/talo/::1797799496
 plugin.cfg::TextFile::-1::1797798129::0::1::::<><><>0<>0<><>::
+settings.cfg::TextFile::-1::1797799496::0::1::::<><><>0<>0<><>::
 talo_autoload.gd::GDScript::8058970639209770181::1797798125::0::1::::<>EditorPlugin<><>0<>1<><>::
 talo_client.gd::GDScript::1909143263712331427::1797798129::0::1::::TaloClient<>Node<><>0<>0<><>::
 talo_export.gd::GDScript::2104896890937635882::1797798125::0::1::::TaloExportPlugin<>EditorExportPlugin<><>0<>1<><>::
@@ -103,7 +105,7 @@ leaderboard.tscn::PackedScene::1876534477144027505::1797798125::0::1::::<><><>0<
 ::res://addons/talo/samples/leaderboards/scripts/::1797798125
 leaderboard.gd::GDScript::4270666905549614200::1797798125::0::1::::<>Node2D<><>0<>0<><>::
 leaderboard_entry.gd::GDScript::7075561149387889159::1797798125::0::1::::<>Label<><>0<>0<><>::
-::res://addons/talo/samples/multiscene_saves/::1797798127
+::res://addons/talo/samples/multiscene_saves/::1797798129
 player.png::CompressedTexture2D::2085054262194240325::1797798127::1797798129::1::::<><><>0<>0<>5b646a27cf66773a947cd98cbe07832f<>res://.godot/imported/player.png-badf55df77438c1a1be55f319099dc1c.ctex::
 starting_zone.tscn::PackedScene::2046120427395771567::1797798127::0::1::::<><><>0<>0<><>::uid://b0jdoni6crl0s::::res://addons/talo/samples/multiscene_saves/scenes/portal.tscn<>uid://b3b4ek8meeflf::::res://addons/talo/samples/multiscene_saves/scenes/player.tscn
 ::res://addons/talo/samples/multiscene_saves/scenes/::1797798127
@@ -194,3 +196,4 @@ Menu.gd::GDScript::5998889754282233243::1797798027::0::1::::<>Control<><>0<>0<><
 music_player.gd::GDScript::8389338792402225980::1797797917::0::1::::<>Node<><>0<>0<><>::
 options_menu.gd::GDScript::2669641056108406315::1797798027::0::1::::<>Control<><>0<>0<><>::
 Player.gd::GDScript::3541769764215948612::1797797773::0::1::::<>CharacterBody2D<><>0<>0<><>::
+leaderboard_menu.gd::GDScript::5860603900677668007::1797799776::0::1::::<>Control<><>0<>0<><>::

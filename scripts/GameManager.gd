@@ -8,12 +8,22 @@ extends Node2D
 const ROUND_TIME := 12.0
 var time_left := ROUND_TIME
 var max_distance := 0.0
+var score := 0
 var is_game_over := false
+var submitted := false
+
+func _ready() -> void:
+	Music.play_game_music()
+
+func add_score(amount: int) -> void:
+	score += amount
 
 func _process(delta: float) -> void:
 	if is_game_over:
 		if Input.is_key_pressed(KEY_R):
 			get_tree().reload_current_scene()
+		elif Input.is_key_pressed(KEY_L):
+			get_tree().change_scene_to_file("res://scenes/leaderboard_menu.tscn")
 		return
 
 	time_left = max(0.0, time_left - delta)
@@ -35,8 +45,12 @@ func end_round() -> void:
 	if player:
 		player.set_physics_process(false)
 	if game_over_label:
-		game_over_label.text = "TIME'S UP!\nFurthest Distance: %dm\nPress R to Restart" % int(max_distance)
+		game_over_label.text = "TIME'S UP!\nFurthest Distance: %dm\nSubmitting score..." % int(max_distance)
 		game_over_label.visible = true
 
-func _ready():
-	Music.play_game_music()
+	if not submitted:
+		submitted = true
+		var final_score := score if score > 0 else int(max_distance) * 10
+		await Leaderboard.submit_run(final_score, max_distance)
+		if game_over_label:
+			game_over_label.text = "TIME'S UP!\nFurthest Distance: %dm\nR = Restart   L = Leaderboard" % int(max_distance)
