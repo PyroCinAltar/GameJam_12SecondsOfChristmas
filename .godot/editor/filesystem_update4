@@ -10,3 +10,7 @@ res://scripts/leaderboard_menu.gd
 res://scenes/leaderboard_menu.tscn
 res://scripts/GameManager.gd
 res://scripts/character_body_2d.gd
+res://scenes/snow.tscn
+res://addons/talo/samples/authentication/assets/theme.tres
+res://scripts/snow.gd
+res://scenes/options_menu.tscn

@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 Music="*uid://du5ammxr2oyr7"
 Talo="*uid://bpmdn8oc34pg7"
 Leaderboard="*uid://doauutmfv2dsc"
+Snow="*uid://c2lwsgxrrrnpa"
 
 [debug]
 

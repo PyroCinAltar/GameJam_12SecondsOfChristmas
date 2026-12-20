@@ -1,3 +1,6 @@
+CheckButton
+GPUParticles2D
+CanvasLayer
 LineEdit
 Button
 ItemList
@@ -9,7 +12,4 @@ Node
 MarginContainer
 Label
 Timer
-CanvasLayer
 ColorRect
-CollisionShape2D
-CharacterBody2D
