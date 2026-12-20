@@ -1,7 +1,7 @@
 extends Node
 
-const MENU_MUSIC = preload("res://GameJam_12SecondsOfChristmas/audio/menu_music.mp3")
-const GAME_MUSIC = preload("res://GameJam_12SecondsOfChristmas/audio/game_music.ogg")
+const MENU_MUSIC = preload("res://audio/menu_music.mp3")
+const GAME_MUSIC = preload("res://audio/game_music.ogg")
 
 @onready var player: AudioStreamPlayer = $Player
 

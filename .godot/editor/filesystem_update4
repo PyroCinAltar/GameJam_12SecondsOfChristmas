@@ -1,0 +1,6 @@
+res://scenes/menu.tscn
+res://scripts/music_player.gd
+res://scenes/MapTest.tscn
+res://scenes/game_scene.tscn
+res://scripts/Menu.gd
+res://scripts/options_menu.gd
