@@ -3,3 +3,9 @@ res://GameJam_12SecondsOfChristmas/scenes/node_2d.tscn
 res://GameJam_12SecondsOfChristmas/scripts/LevelGenerator.gd
 res://GameJam_12SecondsOfChristmas/scripts/Player.gd
 res://GameJam_12SecondsOfChristmas/scenes/GameManager.gd
+res://GameJam_12SecondsOfChristmas/scenes/Menu.gd
+res://GameJam_12SecondsOfChristmas/scripts/Menu.gd
+res://GameJam_12SecondsOfChristmas/scenes/options_menu.tscn
+res://GameJam_12SecondsOfChristmas/scripts/options_menu.gd
+res://GameJam_12SecondsOfChristmas/scenes/menu.tscn
+res://GameJam_12SecondsOfChristmas/scenes/game_scene.tscn

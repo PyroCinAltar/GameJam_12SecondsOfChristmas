@@ -1,3 +1,6 @@
+Button
+VBoxContainer
+MarginContainer
 Label
 Timer
 Node
@@ -9,5 +12,3 @@ Camera2D
 TileMapLayer
 AnimatedSprite2D
 TextureRect
-Sprite2D
-StaticBody2D
