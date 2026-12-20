@@ -28,7 +28,7 @@ scale_min = 0.19999999
 scale_max = 0.79999995
 
 [node name="Snow" type="CanvasLayer" unique_id=1148882888]
-layer = 5
+layer = -5
 script = ExtResource("1_2q3oo")
 
 [node name="SnowParticles" type="GPUParticles2D" parent="." unique_id=233355339]

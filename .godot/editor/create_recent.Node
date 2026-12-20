@@ -1,6 +1,6 @@
+CanvasLayer
 CheckButton
 GPUParticles2D
-CanvasLayer
 LineEdit
 Button
 ItemList
@@ -12,4 +12,3 @@ Node
 MarginContainer
 Label
 Timer
-ColorRect
