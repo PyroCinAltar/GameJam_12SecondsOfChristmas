@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://votsr1jvfypa"]
 
-[ext_resource type="Script" uid="uid://ydmwbgq0kit7" path="res://GameJam_12SecondsOfChristmas/scripts/GameManager.gd" id="1_so83y"]
-[ext_resource type="Texture2D" uid="uid://dumcp2ujblqte" path="res://GameJam_12SecondsOfChristmas/assets/tiles/SnowTiles48x48.png" id="2_5y7qj"]
-[ext_resource type="Texture2D" uid="uid://k80n8qvakycd" path="res://GameJam_12SecondsOfChristmas/assets/tiles/SnowyTiles.png" id="3_7xni3"]
-[ext_resource type="Texture2D" uid="uid://bpaq3kjwfyreb" path="res://GameJam_12SecondsOfChristmas/assets/tiles/SnowBlocks48x48.png" id="4_afiap"]
-[ext_resource type="Script" uid="uid://bx76csrx03rkk" path="res://GameJam_12SecondsOfChristmas/scripts/LevelGenerator.gd" id="5_e66mk"]
-[ext_resource type="Script" uid="uid://bqpwovyvva6gm" path="res://GameJam_12SecondsOfChristmas/scripts/Player.gd" id="6_3rvnu"]
+[ext_resource type="Script" uid="uid://ydmwbgq0kit7" path="res://scripts/GameManager.gd" id="1_kk2rg"]
+[ext_resource type="Texture2D" uid="uid://dumcp2ujblqte" path="res://assets/tiles/SnowTiles48x48.png" id="2_b5spy"]
+[ext_resource type="Texture2D" uid="uid://k80n8qvakycd" path="res://assets/tiles/SnowyTiles.png" id="3_utbpp"]
+[ext_resource type="Texture2D" uid="uid://bpaq3kjwfyreb" path="res://assets/tiles/SnowBlocks48x48.png" id="4_mw25s"]
+[ext_resource type="Texture2D" uid="uid://dfee0ttqbmsg1" path="res://assets/tiles/candycane48x48.png" id="5_tcjrq"]
+[ext_resource type="Script" uid="uid://bx76csrx03rkk" path="res://scripts/LevelGenerator.gd" id="6_rvs2r"]
+[ext_resource type="Script" uid="uid://bqpwovyvva6gm" path="res://scripts/Player.gd" id="7_tqxxy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lxh5a"]
-texture = ExtResource("2_5y7qj")
+texture = ExtResource("2_b5spy")
 texture_region_size = Vector2i(48, 48)
 3:0/0 = 0
 3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(24, -24, 24, 24, -24, 24)
@@ -605,7 +606,7 @@ texture_region_size = Vector2i(48, 48)
 9:0/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t0bin"]
-texture = ExtResource("3_7xni3")
+texture = ExtResource("3_utbpp")
 separation = Vector2i(0, 16)
 texture_region_size = Vector2i(48, 48)
 2:0/0 = 0
@@ -624,12 +625,78 @@ texture_region_size = Vector2i(48, 48)
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_24fmp"]
-texture = ExtResource("4_afiap")
+texture = ExtResource("4_mw25s")
 texture_region_size = Vector2i(48, 48)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
 0:1/0 = 0
 0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5ay1a"]
+texture = ExtResource("5_tcjrq")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(24, -24, 24, 24, -24, 24)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(24, 24, -24, 24, -24, -24)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+10:0/0 = 0
+10:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, 0.2243309, -24, -24, 24, -24, 24, 0.2243309)
+11:0/0 = 0
+11:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, 24, -24, -0.39432907, 24, 0, 24, 24)
+6:1/0 = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, 24, -24, -0.39432907, 24, 0, 24, 24)
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+8:1/0 = 0
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+9:1/0 = 0
+9:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, 24, -24, -0.39432907, 24, 0, 24, 24)
+10:1/0 = 0
+10:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, 24, -24, -0.39432907, 24, 0, 24, 24)
+11:1/0 = 0
+11:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(24, 24, -24, -24, 24, -24)
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, 24, -24, -24, 24, -24)
+5:2/0 = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, 0.2243309, -24, -24, 24, -24, 24, 0.2243309)
+6:2/0 = 0
+6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, 0.2243309, -24, -24, 24, -24, 24, 0.2243309)
+7:2/0 = 0
+7:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, 0.2243309, -24, -24, 24, -24, 24, 0.2243309)
+11:2/0 = 0
+11:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
 
 [sub_resource type="TileSet" id="TileSet_24fmp"]
 tile_size = Vector2i(48, 48)
@@ -637,12 +704,13 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_lxh5a")
 sources/2 = SubResource("TileSetAtlasSource_24fmp")
 sources/1 = SubResource("TileSetAtlasSource_t0bin")
+sources/3 = SubResource("TileSetAtlasSource_5ay1a")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_87i5j"]
 size = Vector2(24, 36)
 
 [node name="Node2D" type="Node2D" unique_id=1291448043 node_paths=PackedStringArray("player", "timer_label", "distance_label", "game_over_label")]
-script = ExtResource("1_so83y")
+script = ExtResource("1_kk2rg")
 player = NodePath("Player")
 timer_label = NodePath("CanvasLayer/TimerLabel")
 distance_label = NodePath("CanvasLayer/DistanceLabel")
@@ -651,11 +719,11 @@ game_over_label = NodePath("CanvasLayer/GameOverLabel")
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=957188719 node_paths=PackedStringArray("player")]
 scale = Vector2(0.333, 0.333)
 tile_set = SubResource("TileSet_24fmp")
-script = ExtResource("5_e66mk")
+script = ExtResource("6_rvs2r")
 player = NodePath("../Player")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=2049972163]
-script = ExtResource("6_3rvnu")
+script = ExtResource("7_tqxxy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=111186038]
 shape = SubResource("RectangleShape2D_87i5j")

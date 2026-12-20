@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://bv63qatum6ava"]
 
-[ext_resource type="Texture2D" uid="uid://k80n8qvakycd" path="res://GameJam_12SecondsOfChristmas/assets/tiles/SnowyTiles.png" id="1_1h37v"]
-[ext_resource type="Texture2D" uid="uid://bpaq3kjwfyreb" path="res://GameJam_12SecondsOfChristmas/assets/tiles/SnowBlocks48x48.png" id="2_37aue"]
-[ext_resource type="Texture2D" uid="uid://c04asfilstpec" path="res://GameJam_12SecondsOfChristmas/icon.svg" id="2_hq075"]
-[ext_resource type="Script" uid="uid://ivani4da2bg" path="res://GameJam_12SecondsOfChristmas/scripts/character_body_2d.gd" id="2_uwhlk"]
+[ext_resource type="Texture2D" uid="uid://k80n8qvakycd" path="res://assets/tiles/SnowyTiles.png" id="1_1h37v"]
+[ext_resource type="Texture2D" uid="uid://bpaq3kjwfyreb" path="res://assets/tiles/SnowBlocks48x48.png" id="2_37aue"]
+[ext_resource type="Texture2D" uid="uid://c04asfilstpec" path="res://icon.svg" id="2_hq075"]
+[ext_resource type="Script" uid="uid://ivani4da2bg" path="res://scripts/character_body_2d.gd" id="2_uwhlk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0e48y"]
 texture = ExtResource("1_1h37v")

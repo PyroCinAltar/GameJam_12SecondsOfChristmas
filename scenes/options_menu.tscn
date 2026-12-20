@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://vpy8o2ytqb6"]
 
-[ext_resource type="Script" uid="uid://bebgulp4u4gtf" path="res://GameJam_12SecondsOfChristmas/scripts/options_menu.gd" id="1_8lce6"]
+[ext_resource type="Script" uid="uid://bebgulp4u4gtf" path="res://scripts/options_menu.gd" id="1_8lce6"]
 
 [node name="Menu" type="Control" unique_id=1112795775]
 layout_mode = 3

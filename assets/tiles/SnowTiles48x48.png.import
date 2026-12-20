@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpaq3kjwfyreb"
-path="res://.godot/imported/SnowBlocks48x48.png-f9df16a9ffaf754a3b0c89fd6e800cfb.ctex"
+uid="uid://dumcp2ujblqte"
+path="res://.godot/imported/SnowTiles48x48.png-7fdc33125661f590e171443e0f702723.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://GameJam_12SecondsOfChristmas/assets/tiles/SnowBlocks48x48.png"
-dest_files=["res://.godot/imported/SnowBlocks48x48.png-f9df16a9ffaf754a3b0c89fd6e800cfb.ctex"]
+source_file="res://assets/tiles/SnowTiles48x48.png"
+dest_files=["res://.godot/imported/SnowTiles48x48.png-7fdc33125661f590e171443e0f702723.ctex"]
 
 [params]
 
