@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PowerupData" format=3 uid="uid://8dto1uexaij8"]
+
+[ext_resource type="Script" uid="uid://bd31wv5ctgfy2" path="res://scripts/powerup_data.gd" id="1_k02o8"]
+
+[resource]
+script = ExtResource("1_k02o8")
+metadata/_custom_type_script = "uid://bd31wv5ctgfy2"
