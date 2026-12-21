@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1797867896
+::res://::1797869425
 icon.svg::CompressedTexture2D::6587461832994827358::1793541686::1797796671::1::::<><><>0<>0<>3ffc47f654b631c4a65415ade2523f5e<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 leaderboard.gd::GDScript::8143156934482794938::1797801378::0::1::::<>Node<><>0<>0<><>::
 PROJECTSETTINGS.MD::TextFile::-1::1797135302::0::1::::<><><>0<>0<><>::
@@ -59,8 +59,8 @@ socket_error.gd::GDScript::5651785071747572401::1797798277::0::1::::TaloSocketEr
 ::res://addons/talo/samples/::1797798277
 ::res://addons/talo/samples/authentication/::1797798277
 authentication.tscn::PackedScene::3946830546376716228::1797798277::0::1::::<><><>0<>0<><>::uid://bjopxp3rhpinb::::res://addons/talo/samples/authentication/states/register.tscn<>uid://dn2sal6firbmh::::res://addons/talo/samples/authentication/scripts/authentication.gd<>uid://co0uou3idf65q::::res://addons/talo/samples/authentication/states/login.tscn<>uid://dv6o0q01wov2o::::res://addons/talo/samples/authentication/states/verify.tscn<>uid://b6mypp2qa8m4u::::res://addons/talo/samples/authentication/states/change_email.tscn<>uid://bdfuoxfyblqtw::::res://addons/talo/samples/authentication/states/change_password.tscn<>uid://dh520ugjh11i::::res://addons/talo/samples/authentication/states/change_identifier.tscn<>uid://df6qjcnw1atpn::::res://addons/talo/samples/authentication/states/in_game.tscn<>uid://b0nvmmnpff27a::::res://addons/talo/samples/authentication/states/forgot_password.tscn<>uid://8aqpg6o0a1xx::::res://addons/talo/samples/authentication/states/reset_password.tscn<>uid://d17bvaxw1qew4::::res://addons/talo/samples/authentication/states/delete_account.tscn
-::res://addons/talo/samples/authentication/assets/::1797807914
-theme.tres::Theme::5110592612642687203::1797807914::0::1::::<><><>0<>0<><>::
+::res://addons/talo/samples/authentication/assets/::1797868035
+theme.tres::Theme::5110592612642687203::1797868035::0::1::::<><><>0<>0<><>::
 ::res://addons/talo/samples/authentication/scripts/::1797798277
 authentication.gd::GDScript::8128548749487460491::1797798277::0::1::::<>Node2D<><>0<>0<><>::
 change_email.gd::GDScript::1484986034245476399::1797798277::0::1::::<>Node2D<><>0<>0<><>::
@@ -171,9 +171,11 @@ prop_utils.gd::GDScript::6105990510649683584::1797798277::0::1::::TaloPropUtils<
 saves_manager.gd::GDScript::8707382873248626856::1797798277::0::1::::TaloSavesManager<>RefCounted<><>0<>0<><>::
 session_manager.gd::GDScript::8369382549964014299::1797798277::0::1::::TaloSessionManager<>RefCounted<><>0<>0<><>::
 time_utils.gd::GDScript::1306777548587243895::1797798277::0::1::::TaloTimeUtils<>RefCounted<><>0<>0<><>::
-::res://assets/::1797867501
+::res://assets/::1797868122
 ::res://assets/background/::1797867501
 background_glacial_mountains_lightened.png::CompressedTexture2D::3260717299113511687::1797867501::1797867501::1::::<><><>0<>0<>244d7fde4bc4b45f4ccb40b39a479072<>res://.godot/imported/background_glacial_mountains_lightened.png-866f408737ec7e94bc8adc53bd3cd1fc.ctex::
+::res://assets/powerup/::1797868122
+speed_powerup.tres::Resource/PowerupData::2323604994010158435::1797868122::0::1::::<><><>0<>0<><>::uid://bd31wv5ctgfy2::::res://scripts/powerup_data.gd
 ::res://assets/tiles/::1797867921
 candycane48x48.png::CompressedTexture2D::7518752321128124894::1797794229::1797796671::1::::<><><>0<>0<>ff3ebd0098c40db80ea01baef0c95eb8<>res://.godot/imported/candycane48x48.png-605e62bfd780f7f71069066f79778c4f.ctex::
 FinalTileSet.png::CompressedTexture2D::2118334168509828612::1797867921::1797867921::1::::<><><>0<>0<>98b14d57d40259424f558436c00406bd<>res://.godot/imported/FinalTileSet.png-3eb2db03b2d477dd717ff3a4d95fb120.ctex::
@@ -184,16 +186,16 @@ SnowyTiles.png::CompressedTexture2D::771555801346211863::1796999167::1797796671:
 chip_pixel_snow_day_loop.ogg::AudioStreamOggVorbis::4097787739808378540::1797798148::1797798148::1::::<><><>0<>0<>c6f0b96bcbbaceebc2906ef31a364da7<>res://.godot/imported/chip_pixel_snow_day_loop.ogg-975c0f24c6f26f116514740ab2dff32a.oggvorbisstr::
 game_music.ogg::AudioStreamOggVorbis::1211848864677036900::1797798148::1797798148::1::::<><><>0<>0<>0b32079edab22f5cc1e86686412bf1e9<>res://.godot/imported/game_music.ogg-7f53a5c29636dde2b87c4b7fc91ed71d.oggvorbisstr::
 menu_music.mp3::AudioStreamMP3::102429188202834190::1797798148::1797798148::1::::<><><>0<>0<>96f198c9c0c7eb9700bda1ffedb8f525<>res://.godot/imported/menu_music.mp3-b67cf5515654a5990f72250f2a356172.mp3str::
-::res://scenes/::1797867501
+::res://scenes/::1797868045
 background.tscn::PackedScene::906456917877679120::1797867501::0::1::::<><><>0<>0<><>::uid://bmprsjmw30usl::::res://assets/background/background_glacial_mountains_lightened.png
-game_scene.tscn::PackedScene::1504053705607441782::1797864720::0::1::::<><><>0<>0<><>::uid://ydmwbgq0kit7::::res://scripts/GameManager.gd<>uid://dumcp2ujblqte::::res://assets/tiles/SnowTiles48x48.png<>uid://k80n8qvakycd::::res://assets/tiles/SnowyTiles.png<>uid://bpaq3kjwfyreb::::res://assets/tiles/SnowBlocks48x48.png<>uid://dfee0ttqbmsg1::::res://assets/tiles/candycane48x48.png<>uid://bx76csrx03rkk::::res://scripts/LevelGenerator.gd<>uid://bqpwovyvva6gm::::res://scripts/Player.gd
+game_scene.tscn::PackedScene::1504053705607441782::1797868045::0::1::::<><><>0<>0<><>::uid://ydmwbgq0kit7::::res://scripts/GameManager.gd<>uid://5gewilfar03a::::res://assets/tiles/FinalTileSet.png<>uid://bx76csrx03rkk::::res://scripts/LevelGenerator.gd<>uid://bqpwovyvva6gm::::res://scripts/Player.gd
 leaderboard_menu.tscn::PackedScene::7544385577509460806::1797801378::0::1::::<><><>0<>0<><>::uid://cpq6j4ienktut::::res://scripts/leaderboard_menu.gd
 MapTest.tscn::PackedScene::3926110789244821058::1797796671::0::1::::<><><>0<>0<><>::uid://k80n8qvakycd::::res://assets/tiles/SnowyTiles.png<>uid://bpaq3kjwfyreb::::res://assets/tiles/SnowBlocks48x48.png<>uid://c04asfilstpec::::res://icon.svg<>uid://ivani4da2bg::::res://scripts/character_body_2d.gd
 menu.tscn::PackedScene::3216962229523023147::1797801378::0::1::::<><><>0<>0<><>::uid://crp53qrcacwul::::res://scripts/Menu.gd
 music_player.tscn::PackedScene::8624992352608368066::1797797132::0::1::::<><><>0<>0<><>::uid://drr4gi7kvs2ya::::res://GameJam_12SecondsOfChristmas/scripts/music_player.gd
 options_menu.tscn::PackedScene::44307302937880185::1797806352::0::1::::<><><>0<>0<><>::uid://bebgulp4u4gtf::::res://scripts/options_menu.gd
 snow.tscn::PackedScene::6692016570505290410::1797807914::0::1::::<><><>0<>0<><>::uid://clkpkw2u6iv7e::::res://scripts/snow.gd
-::res://scripts/::1797864720
+::res://scripts/::1797868122
 character_body_2d.gd::GDScript::17790775364228708::1797801378::0::1::::<>CharacterBody2D<><>0<>0<><>::
 GameManager.gd::GDScript::1691493334507016614::1797864720::0::1::::<>Node2D<><>0<>0<><>::
 leaderboard_menu.gd::GDScript::5860603900677668007::1797801378::0::1::::<>Control<><>0<>0<><>::
@@ -202,4 +204,5 @@ Menu.gd::GDScript::5998889754282233243::1797801378::0::1::::<>Control<><>0<>0<><
 music_player.gd::GDScript::8389338792402225980::1797798148::0::1::::<>Node<><>0<>0<><>::
 options_menu.gd::GDScript::2669641056108406315::1797806352::0::1::::<>Control<><>0<>0<><>::
 Player.gd::GDScript::3541769764215948612::1797742587::0::1::::<>CharacterBody2D<><>0<>0<><>::
+powerup_data.gd::GDScript::2656408870449696895::1797868122::0::1::::PowerupData<>Resource<><>0<>0<><>::
 snow.gd::GDScript::5566492235949599112::1797807900::0::1::::<>CanvasLayer<><>0<>0<><>::
