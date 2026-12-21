@@ -23,7 +23,7 @@ const SOURCE_ID := 0
 const BIOMES := [
 	{ "name": "snow", "min_chunks": 0.0, "y_offset": 0 },
 	{ "name": "ice", "min_chunks": 2.5, "y_offset": 4 },
-	{ "name": "candycane", "min_chunks": 5.0, "y_offset": 4 }
+	{ "name": "candycane", "min_chunks": 5.0, "y_offset": 8 }
 ]
 
 var generated_chunks := {}

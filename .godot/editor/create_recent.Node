@@ -1,3 +1,5 @@
+CollisionShape2D
+Area2D
 TextureRect
 CanvasLayer
 CheckButton
@@ -11,5 +13,3 @@ Control
 AudioStreamPlayer
 Node
 MarginContainer
-Label
-Timer
