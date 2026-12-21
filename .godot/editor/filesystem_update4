@@ -16,3 +16,4 @@ res://scripts/snow.gd
 res://scenes/options_menu.tscn
 res://scenes/background.tscn
 res://scripts/LevelGenerator.gd
+res://scripts/powerup_data.gd
