@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://m6dhih3227rg"]
 
+[ext_resource type="Texture2D" uid="uid://bmprsjmw30usl" path="res://assets/background/background_glacial_mountains_lightened.png" id="1_bkp1e"]
+
 [node name="Background" type="CanvasLayer" unique_id=301262047]
 layer = -10
 
@@ -10,5 +12,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("1_bkp1e")
 expand_mode = 1
 stretch_mode = 6

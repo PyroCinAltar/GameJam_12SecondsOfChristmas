@@ -21,6 +21,7 @@ Music="*uid://du5ammxr2oyr7"
 Talo="*uid://bpmdn8oc34pg7"
 Leaderboard="*uid://doauutmfv2dsc"
 Snow="*uid://c2lwsgxrrrnpa"
+Background="*uid://m6dhih3227rg"
 
 [debug]
 
@@ -28,8 +29,8 @@ shapes/collision/draw_2d_outlines=false
 
 [display]
 
-window/size/viewport_width=1280
-window/size/viewport_height=700
+window/size/viewport_width=640
+window/size/viewport_height=360
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
