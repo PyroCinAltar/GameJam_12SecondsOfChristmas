@@ -709,11 +709,11 @@ sources/3 = SubResource("TileSetAtlasSource_5ay1a")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_87i5j"]
 size = Vector2(24, 36)
 
-[node name="Node2D" type="Node2D" unique_id=1291448043 node_paths=PackedStringArray("player", "timer_label", "distance_label", "game_over_label")]
+[node name="Node2D" type="Node2D" unique_id=1291448043 node_paths=PackedStringArray("player", "timer_label", "score_label", "game_over_label")]
 script = ExtResource("1_kk2rg")
 player = NodePath("Player")
 timer_label = NodePath("CanvasLayer/TimerLabel")
-distance_label = NodePath("CanvasLayer/DistanceLabel")
+score_label = NodePath("CanvasLayer/ScoreLabel")
 game_over_label = NodePath("CanvasLayer/GameOverLabel")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=957188719 node_paths=PackedStringArray("player")]
@@ -755,7 +755,7 @@ theme_override_font_sizes/font_size = 32
 text = "12.00"
 horizontal_alignment = 1
 
-[node name="DistanceLabel" type="Label" parent="CanvasLayer" unique_id=45362592]
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=45362592]
 offset_left = 24.0
 offset_top = 20.0
 offset_right = 64.0
@@ -763,7 +763,7 @@ offset_bottom = 43.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
-text = "Distance: 0m"
+text = "Score: 0"
 
 [node name="GameOverLabel" type="Label" parent="CanvasLayer" unique_id=1398335805]
 visible = false

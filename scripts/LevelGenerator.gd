@@ -1,8 +1,16 @@
 extends TileMapLayer
 
+signal player_hit_killbox
+
 @export var player: CharacterBody2D
 @export var world_seed: int = 1225
+@export var use_random_seed: bool = true
 @export var seamless_platforms: bool = true
+@export var kill_chunks_down: float = 6.0
+
+@export_group("Spawn Props")
+@export var cabin_scene: PackedScene
+@export var christmas_tree_scene: PackedScene
 
 const CHUNK_W := 36
 const CHUNK_H := 24
@@ -20,17 +28,51 @@ const BIOMES := [
 
 var generated_chunks := {}
 var last_player_chunk := Vector2i(99999, 99999)
+var spawn_props: Array[Node2D] = []
 
 func _ready() -> void:
+	clear()
+	if use_random_seed:
+		randomize()
+		world_seed = randi()
+	
+	if player:
+		player.global_position = to_global(map_to_local(Vector2i(18, 10)))
+		
 	update_chunks()
 
 func _process(_delta: float) -> void:
 	if not player:
 		return
+	
+	var tile_pos := local_to_map(to_local(player.global_position))
+	if float(tile_pos.y) >= kill_chunks_down * CHUNK_H:
+		player_hit_killbox.emit()
+		player.global_position.y = 0.0
+		player.velocity.y = 0.0
+	
 	var current_chunk := world_to_chunk(player.global_position)
 	if current_chunk != last_player_chunk:
 		last_player_chunk = current_chunk
 		update_chunks()
+
+func reset_world() -> void:
+	clear()
+	generated_chunks.clear()
+	
+	for prop in spawn_props:
+		if is_instance_valid(prop):
+			prop.queue_free()
+	spawn_props.clear()
+	
+	last_player_chunk = Vector2i(99999, 99999)
+	
+	if use_random_seed:
+		world_seed = randi()
+	if player:
+		player.global_position = to_global(map_to_local(Vector2i(18, 10)))
+		player.velocity = Vector2.ZERO
+	update_chunks()
 
 func world_to_chunk(world_pos: Vector2) -> Vector2i:
 	var tile_pos := local_to_map(to_local(world_pos))
@@ -74,16 +116,13 @@ func get_biome_for_distance(dist: float, rng: RandomNumberGenerator) -> Dictiona
 
 func generate_chunk(chunk_coord: Vector2i) -> void:
 	if chunk_coord == Vector2i.ZERO:
-		place_block_row(Vector2i(-6, 3), 4, 0)
-		place_block_row(Vector2i(-15, -3), 3, 0)
-		place_block_row(Vector2i(6, -3), 3, 0)
-		place_diamond(Vector2i(-1, 9), 0)
-		place_diamond(Vector2i(-10, 9), 0)
-		place_diamond(Vector2i(8, 9), 0)
+		var platform_start := Vector2i(6, 12)
+		place_block_row(platform_start, 8, 0)
+		spawn_starting_props(platform_start)
 		return
 
 	var rng := RandomNumberGenerator.new()
-	rng.seed = hash(Vector2i(chunk_coord.x + world_seed, chunk_coord.y - world_seed))
+	rng.seed = hash([world_seed, chunk_coord.x, chunk_coord.y])
 
 	var dist := Vector2(chunk_coord).length()
 	var biome := get_biome_for_distance(dist, rng)
@@ -107,6 +146,22 @@ func generate_chunk(chunk_coord: Vector2i) -> void:
 				var max_col := (CELL_W / 3) - count
 				var start_x := rng.randi_range(0, max_col) * 3
 				place_block_row(cell_origin + Vector2i(start_x, snap_y), count, y_off)
+
+func spawn_starting_props(platform_start: Vector2i) -> void:
+	var tile_h := float(tile_set.tile_size.y) if tile_set else 16.0
+	var top_surface_offset := Vector2(0.0, -tile_h * 0.5)
+
+	if cabin_scene:
+		var cabin := cabin_scene.instantiate() as Node2D
+		cabin.position = map_to_local(platform_start + Vector2i(4, 0)) + top_surface_offset
+		add_child(cabin)
+		spawn_props.append(cabin)
+
+	if christmas_tree_scene:
+		var tree := christmas_tree_scene.instantiate() as Node2D
+		tree.position = map_to_local(platform_start + Vector2i(19, 0)) + top_surface_offset
+		add_child(tree)
+		spawn_props.append(tree)
 
 func place_block_row(start: Vector2i, block_count: int, y_offset: int) -> void:
 	var total_cols := block_count * 3
