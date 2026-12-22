@@ -272,6 +272,18 @@ animations = [{
 "speed": 12.0
 }]
 
+[sub_resource type="LabelSettings" id="LabelSettings_xgstd"]
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_85lt4"]
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_pb36m"]
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
 [node name="Node2D" type="Node2D" unique_id=1291448043 node_paths=PackedStringArray("player", "timer_label", "score_label", "game_over_label")]
 script = ExtResource("1_kk2rg")
 player = NodePath("Player")
@@ -328,6 +340,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 text = "12.00"
+label_settings = SubResource("LabelSettings_xgstd")
 horizontal_alignment = 1
 
 [node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=45362592]
@@ -339,6 +352,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "Score: 0"
+label_settings = SubResource("LabelSettings_85lt4")
 
 [node name="GameOverLabel" type="Label" parent="CanvasLayer" unique_id=1398335805]
 visible = false
@@ -353,5 +367,7 @@ offset_right = 20.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+label_settings = SubResource("LabelSettings_pb36m")
 horizontal_alignment = 1
 vertical_alignment = 1
