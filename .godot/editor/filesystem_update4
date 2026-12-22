@@ -7,3 +7,4 @@ res://scripts/Player.gd
 res://scenes/game_scene.tscn
 res://scripts/options_menu.gd
 res://scripts/GameManager.gd
+res://scripts/leaderboard_menu.gd

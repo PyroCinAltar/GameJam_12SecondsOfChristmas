@@ -65,16 +65,19 @@ func end_round() -> void:
 	is_game_over = true
 	if player:
 		player.set_physics_process(false)
+		var anim := player.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+		if anim:
+			anim.play("idle")
 
 	var final_score := score + int(max_cardinal_dist * POINTS_PER_UNIT)
 	if score_label:
 		score_label.text = "Score: %d" % final_score
 	if game_over_label:
-		game_over_label.text = "TIME'S UP!\nFinal Score: %d (Max X Dist: %dm)\nSubmitting score..." % [final_score, int(max_dist)]
+		game_over_label.text = "TIME'S UP!\nFinal Score: %d (Max Dist: %dm)\nSubmitting score..." % [final_score, int(max_dist)]
 		game_over_label.visible = true
 
 	if not submitted:
 		submitted = true
 		await Leaderboard.submit_run(final_score, max_dist)
 		if game_over_label:
-			game_over_label.text = "TIME'S UP!\nFinal Score: %d (Max X Dist: %dm)\nR = Restart   L = Leaderboard   M = Main Menu" % [final_score, int(max_dist)]
+			game_over_label.text = "TIME'S UP!\nFinal Score: %d (Max Dist: %dm)\nR = Restart   L = Leaderboard   M = Main Menu" % [final_score, int(max_dist)]
