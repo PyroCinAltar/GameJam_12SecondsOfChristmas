@@ -26,9 +26,9 @@ const UNLOAD_RADIUS := 6
 const SOURCE_ID := 0
 
 const BIOMES := [
-	{ "name": "snow", "min_chunks": 0.0, "y_offset": 0 },
-	{ "name": "ice", "min_chunks": 2.5, "y_offset": 4 },
-	{ "name": "candycane", "min_chunks": 5.0, "y_offset": 8 }
+	{ "name": "snow", "min_chunks": 0.0, "y_offset": 0, "speed_mult": 1.0 },
+	{ "name": "ice", "min_chunks": 2.5, "y_offset": 4, "speed_mult": 1.15 },
+	{ "name": "candycane", "min_chunks": 5.0, "y_offset": 8, "speed_mult": 1.3 }
 ]
 
 var generated_chunks := {}
@@ -60,7 +60,18 @@ func _process(_delta: float) -> void:
 	var current_chunk := world_to_chunk(player.global_position)
 	if current_chunk != last_player_chunk:
 		last_player_chunk = current_chunk
+		update_player_zone_speed(current_chunk)
 		update_chunks()
+
+func update_player_zone_speed(chunk_coord: Vector2i) -> void:
+	if not player or not ("zone_speed_multiplier" in player):
+		return
+	var dist := Vector2(chunk_coord).length()
+	var chosen := BIOMES[0]
+	for b in BIOMES:
+		if dist >= b["min_chunks"]:
+			chosen = b
+	player.zone_speed_multiplier = chosen["speed_mult"]
 
 func reset_world() -> void:
 	clear()
@@ -84,6 +95,8 @@ func reset_world() -> void:
 	if player:
 		player.global_position = to_global(map_to_local(Vector2i(18, 10)))
 		player.velocity = Vector2.ZERO
+		if "zone_speed_multiplier" in player:
+			player.zone_speed_multiplier = BIOMES[0]["speed_mult"]
 	update_chunks()
 
 func world_to_chunk(world_pos: Vector2) -> Vector2i:
