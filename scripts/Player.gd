@@ -27,9 +27,13 @@ func _physics_process(delta: float) -> void:
 			velocity.y = JUMP_VELOCITY * jump_multiplier
 			jumps_used = 1
 			coyote_timer = 0.0
+			anim.frame = 0
+			anim.play("jump")
 		elif jumps_used < MAX_JUMPS:
 			velocity.y = DOUBLE_JUMP_VELOCITY * jump_multiplier
 			jumps_used += 1
+			anim.frame = 0
+			anim.play("jump")
 
 	if Input.is_action_just_released("ui_up") and velocity.y < 0.0:
 		velocity.y *= 0.5
