@@ -13,6 +13,7 @@ var jumps_used := 0
 var max_distance := 0.0
 var speed_multiplier := 1.0
 var jump_multiplier := 1.0
+var zone_speed_multiplier := 1.0
 
 func _physics_process(delta: float) -> void:
 	if is_on_floor():
@@ -39,7 +40,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y *= 0.5
 
 	var direction := Input.get_axis("ui_left", "ui_right")
-	velocity.x = direction * SPEED * speed_multiplier
+	velocity.x = direction * SPEED * speed_multiplier * zone_speed_multiplier
 
 	move_and_slide()
 	update_animation(direction)

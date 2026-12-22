@@ -9,7 +9,6 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 func _on_body_entered(body: Node2D) -> void:
-	print("Touched by: ", body.name, " | has_method: ", body.has_method("apply_powerup"), " | data: ", data)
 	if body.has_method("apply_powerup") and data:
 		body.apply_powerup(data)
 		queue_free()
