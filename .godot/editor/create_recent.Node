@@ -1,10 +1,10 @@
+CheckButton
 AnimatedSprite2D
 Sprite2D
 CollisionShape2D
 Area2D
 TextureRect
 CanvasLayer
-CheckButton
 GPUParticles2D
 LineEdit
 Button

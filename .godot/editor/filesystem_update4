@@ -1,3 +1,2 @@
-res://scenes/game_scene.tscn
-res://addons/talo/samples/authentication/assets/theme.tres
-res://scripts/Player.gd
+res://scenes/options_menu.tscn
+res://scripts/options_menu.gd
