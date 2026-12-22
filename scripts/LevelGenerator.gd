@@ -17,6 +17,8 @@ signal player_hit_killbox
 @export var powerup_pool: Array[Resource]
 @export_range(0.0, 1.0) var powerup_spawn_chance: float = 0.02
 
+@onready var killzone_visual: Polygon2D = get_node_or_null("KillzoneVisual")
+
 const CHUNK_W := 36
 const CHUNK_H := 24
 const CELL_W := 18
@@ -44,12 +46,29 @@ func _ready() -> void:
 	
 	if player:
 		player.global_position = to_global(map_to_local(Vector2i(18, 10)))
-		
+
+	setup_killzone_visual()
 	update_chunks()
+
+func setup_killzone_visual() -> void:
+	if not killzone_visual:
+		return
+	var kill_tile_y := int(kill_chunks_down * CHUNK_H)
+	var kill_local_y := map_to_local(Vector2i(0, kill_tile_y)).y
+	killzone_visual.polygon = PackedVector2Array([
+		Vector2(-4000.0, 0.0),
+		Vector2(4000.0, 0.0),
+		Vector2(4000.0, 2000.0),
+		Vector2(-4000.0, 2000.0)
+	])
+	killzone_visual.position = Vector2(0.0, kill_local_y)
 
 func _process(_delta: float) -> void:
 	if not player:
 		return
+
+	if killzone_visual:
+		killzone_visual.position.x = to_local(player.global_position).x
 	
 	var tile_pos := local_to_map(to_local(player.global_position))
 	if float(tile_pos.y) >= kill_chunks_down * CHUNK_H:
