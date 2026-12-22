@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c04asfilstpec" path="res://icon.svg" id="2_xy2vk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_87i5j"]
+radius = 64.0
 
 [node name="PowerupPickup" type="Area2D" unique_id=1512604999]
 script = ExtResource("1_fggsl")
