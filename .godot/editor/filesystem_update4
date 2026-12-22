@@ -6,6 +6,3 @@ res://scenes/menu.tscn
 res://scripts/Player.gd
 res://scenes/game_scene.tscn
 res://scripts/options_menu.gd
-res://scripts/LevelGenerator.gd
-res://scripts/Player.gd
-res://scripts/power_pickup.gd
