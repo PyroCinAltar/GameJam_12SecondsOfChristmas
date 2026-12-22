@@ -195,6 +195,14 @@ tile_size = Vector2i(48, 48)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_y3j0m")
 
+[sub_resource type="Gradient" id="Gradient_pb36m"]
+colors = PackedColorArray(1, 1, 1, 0.003921569, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_87i5j"]
+gradient = SubResource("Gradient_pb36m")
+height = 512
+fill_to = Vector2(0, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_87i5j"]
 size = Vector2(24, 36)
 
@@ -278,6 +286,9 @@ script = ExtResource("6_rvs2r")
 player = NodePath("../Player")
 powerup_pickup_scene = ExtResource("4_rurhu")
 powerup_pool = Array[Resource]([ExtResource("5_rurhu"), ExtResource("6_kk2rg")])
+
+[node name="KillzoneVisual" type="Polygon2D" parent="TileMapLayer" unique_id=77632702]
+texture = SubResource("GradientTexture2D_87i5j")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=2049972163]
 script = ExtResource("7_tqxxy")
