@@ -6,5 +6,4 @@
 [resource]
 script = ExtResource("1_k02o8")
 icon = ExtResource("1_fhp6t")
-multiplier = 2.0
 metadata/_custom_type_script = "uid://bd31wv5ctgfy2"
