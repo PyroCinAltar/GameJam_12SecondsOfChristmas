@@ -15,6 +15,13 @@ var speed_multiplier := 1.0
 var jump_multiplier := 1.0
 var zone_speed_multiplier := 1.0
 
+const ACCEL_AIR := 25.0
+const ACCEL_GROUND := 50.0
+const FRICTION = 10.0
+
+var current_accel := ACCEL_GROUND if is_on_floor() else ACCEL_AIR
+
+
 func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		coyote_timer = COYOTE_TIME
@@ -40,7 +47,10 @@ func _physics_process(delta: float) -> void:
 		velocity.y *= 0.5
 
 	var direction := Input.get_axis("ui_left", "ui_right")
-	velocity.x = direction * SPEED * speed_multiplier * zone_speed_multiplier
+	#velocity.x = direction * SPEED * speed_multiplier * zone_speed_multiplier
+	var x_input :float = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
+	var velocity_weight : float = delta * (current_accel if x_input else FRICTION)
+	velocity.x = lerp(velocity.x, x_input*SPEED*speed_multiplier*zone_speed_multiplier, velocity_weight) 
 
 	move_and_slide()
 	update_animation(direction)
