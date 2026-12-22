@@ -32,6 +32,8 @@ func _process(delta: float) -> void:
 			get_tree().reload_current_scene()
 		elif Input.is_key_pressed(KEY_L):
 			get_tree().change_scene_to_file("res://scenes/leaderboard_menu.tscn")
+		elif Input.is_key_pressed(KEY_M):
+			get_tree().change_scene_to_file("res://scenes/menu.tscn")
 		return
 
 	time_left = max(0.0, time_left - delta)
@@ -75,4 +77,4 @@ func end_round() -> void:
 		submitted = true
 		await Leaderboard.submit_run(final_score, max_dist)
 		if game_over_label:
-			game_over_label.text = "TIME'S UP!\nFinal Score: %d (Max X Dist: %dm)\nR = Restart   L = Leaderboard" % [final_score, int(max_dist)]
+			game_over_label.text = "TIME'S UP!\nFinal Score: %d (Max X Dist: %dm)\nR = Restart   L = Leaderboard   M = Main Menu" % [final_score, int(max_dist)]
