@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6afynlm54mcc"
-path="res://.godot/imported/run4.png-0110056f306b567568f5a15c44bae1d0.ctex"
+uid="uid://5ipwg1y8nd6h"
+path="res://.godot/imported/run3.png-b7b4236581fefee9d235d8c1ad0c68c8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ArcticFoxSprites/run4.png"
-dest_files=["res://.godot/imported/run4.png-0110056f306b567568f5a15c44bae1d0.ctex"]
+source_file="res://assets/ArcticFoxSprites/run/run3.png"
+dest_files=["res://.godot/imported/run3.png-b7b4236581fefee9d235d8c1ad0c68c8.ctex"]
 
 [params]
 

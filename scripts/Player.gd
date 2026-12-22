@@ -6,6 +6,8 @@ const DOUBLE_JUMP_VELOCITY := -620.0
 const COYOTE_TIME := 0.12
 const MAX_JUMPS := 2
 
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+
 var coyote_timer := 0.0
 var jumps_used := 0
 var max_distance := 0.0
@@ -36,10 +38,25 @@ func _physics_process(delta: float) -> void:
 	velocity.x = direction * SPEED * speed_multiplier
 
 	move_and_slide()
+	update_animation(direction)
 
 	var current_dist := global_position.length() / 48.0
 	if current_dist > max_distance:
 		max_distance = current_dist
+
+func update_animation(direction: float) -> void:
+	if direction != 0.0:
+		anim.flip_h = direction < 0.0
+
+	if not is_on_floor():
+		if anim.animation != "jump":
+			anim.play("jump")
+	elif direction != 0.0:
+		if anim.animation != "run":
+			anim.play("run")
+	else:
+		if anim.animation != "idle":
+			anim.play("idle")
 
 func apply_powerup(data: Resource) -> void:
 	if not data:
