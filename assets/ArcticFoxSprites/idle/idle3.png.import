@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dk5a8ee3u4f6j"
-path="res://.godot/imported/idle6.png-82c7192060a3d5c19290a9af9ee8c1e3.ctex"
+uid="uid://bc67qyhohkm7h"
+path="res://.godot/imported/idle3.png-00a5bbaf00c48303b31ff16919089d99.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ArcticFoxSprites/idle6.png"
-dest_files=["res://.godot/imported/idle6.png-82c7192060a3d5c19290a9af9ee8c1e3.ctex"]
+source_file="res://assets/ArcticFoxSprites/idle/idle3.png"
+dest_files=["res://.godot/imported/idle3.png-00a5bbaf00c48303b31ff16919089d99.ctex"]
 
 [params]
 

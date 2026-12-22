@@ -7,6 +7,22 @@
 [ext_resource type="Resource" uid="uid://lppxpekjv7kh" path="res://assets/powerup/jump_powerup.tres" id="6_kk2rg"]
 [ext_resource type="Script" uid="uid://bx76csrx03rkk" path="res://scripts/LevelGenerator.gd" id="6_rvs2r"]
 [ext_resource type="Script" uid="uid://bqpwovyvva6gm" path="res://scripts/Player.gd" id="7_tqxxy"]
+[ext_resource type="Texture2D" uid="uid://bqufqo8hd5nje" path="res://assets/ArcticFoxSprites/idle/idle1.png" id="8_pb36m"]
+[ext_resource type="Texture2D" uid="uid://b8pbtv3efw1ey" path="res://assets/ArcticFoxSprites/idle/idle2.png" id="9_85lt4"]
+[ext_resource type="Texture2D" uid="uid://bc67qyhohkm7h" path="res://assets/ArcticFoxSprites/idle/idle3.png" id="10_xgstd"]
+[ext_resource type="Texture2D" uid="uid://d20xamm6hnid4" path="res://assets/ArcticFoxSprites/idle/idle4.png" id="11_ttvoq"]
+[ext_resource type="Texture2D" uid="uid://dalyr0sh4qw87" path="res://assets/ArcticFoxSprites/idle/idle5.png" id="12_rw4oa"]
+[ext_resource type="Texture2D" uid="uid://dk5a8ee3u4f6j" path="res://assets/ArcticFoxSprites/idle/idle6.png" id="13_r47aq"]
+[ext_resource type="Texture2D" uid="uid://byy1m654gkt7u" path="res://assets/ArcticFoxSprites/idle/idle7.png" id="14_6irsn"]
+[ext_resource type="Texture2D" uid="uid://bv6ds2rg138jw" path="res://assets/ArcticFoxSprites/idle/idle8.png" id="15_gqftm"]
+[ext_resource type="Texture2D" uid="uid://pw76r0mnrcsm" path="res://assets/ArcticFoxSprites/jump/jump1.png" id="16_5dk4p"]
+[ext_resource type="Texture2D" uid="uid://daf3c5c5bmcxy" path="res://assets/ArcticFoxSprites/jump/jump2.png" id="17_bpk3j"]
+[ext_resource type="Texture2D" uid="uid://ciu34li87lyhp" path="res://assets/ArcticFoxSprites/jump/jump3.png" id="18_ngbhp"]
+[ext_resource type="Texture2D" uid="uid://bqojgqd7mvne" path="res://assets/ArcticFoxSprites/jump/jump4.png" id="19_yhpmq"]
+[ext_resource type="Texture2D" uid="uid://c10i6tk1bx3cd" path="res://assets/ArcticFoxSprites/run/run1.png" id="20_qlma2"]
+[ext_resource type="Texture2D" uid="uid://c7gfl7fflki8h" path="res://assets/ArcticFoxSprites/run/run2.png" id="21_hfwyp"]
+[ext_resource type="Texture2D" uid="uid://5ipwg1y8nd6h" path="res://assets/ArcticFoxSprites/run/run3.png" id="22_lm11r"]
+[ext_resource type="Texture2D" uid="uid://c6afynlm54mcc" path="res://assets/ArcticFoxSprites/run/run4.png" id="23_ct2tn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y3j0m"]
 texture = ExtResource("2_bw6k5")
@@ -182,6 +198,72 @@ sources/0 = SubResource("TileSetAtlasSource_y3j0m")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_87i5j"]
 size = Vector2(24, 36)
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_87i5j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_pb36m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_85lt4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_xgstd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ttvoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_rw4oa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_r47aq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_6irsn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_gqftm")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_5dk4p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_bpk3j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ngbhp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_yhpmq")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_qlma2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_hfwyp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_lm11r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_ct2tn")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 12.0
+}]
+
 [node name="Node2D" type="Node2D" unique_id=1291448043 node_paths=PackedStringArray("player", "timer_label", "score_label", "game_over_label")]
 script = ExtResource("1_kk2rg")
 player = NodePath("Player")
@@ -204,6 +286,7 @@ script = ExtResource("7_tqxxy")
 shape = SubResource("RectangleShape2D_87i5j")
 
 [node name="ColorRect" type="ColorRect" parent="Player" unique_id=1716274460]
+visible = false
 offset_left = -12.0
 offset_top = -18.0
 offset_right = 12.0
@@ -212,6 +295,11 @@ color = Color(1, 0, 0, 1)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1297132991]
 zoom = Vector2(0.5, 0.5)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1077863284]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_87i5j")
+animation = &"idle"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=800356659]
 
