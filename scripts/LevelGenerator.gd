@@ -15,7 +15,7 @@ signal player_hit_killbox
 @export_group("Powerups")
 @export var powerup_pickup_scene: PackedScene
 @export var powerup_pool: Array[Resource]
-@export_range(0.0, 1.0) var powerup_spawn_chance: float = 0.2
+@export_range(0.0, 1.0) var powerup_spawn_chance: float = 0.02
 
 const CHUNK_W := 36
 const CHUNK_H := 24

@@ -278,6 +278,7 @@ script = ExtResource("6_rvs2r")
 player = NodePath("../Player")
 powerup_pickup_scene = ExtResource("4_rurhu")
 powerup_pool = Array[Resource]([ExtResource("5_rurhu"), ExtResource("6_kk2rg")])
+powerup_spawn_chance = 0.02
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=2049972163]
 script = ExtResource("7_tqxxy")
