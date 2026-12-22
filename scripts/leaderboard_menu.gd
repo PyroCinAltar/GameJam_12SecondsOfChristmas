@@ -4,6 +4,7 @@ extends Control
 @onready var dist_list: ItemList = $Tabs/Distance/List
 
 func _ready() -> void:
+	Music.play_menu_music()
 	var player_name: String = Leaderboard.player_name
 	if player_name.strip_edges() == "":
 		player_name = "Anonymous"

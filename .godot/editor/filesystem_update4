@@ -5,3 +5,4 @@ res://scripts/Player.gd
 res://scripts/power_pickup.gd
 res://scenes/game_scene.tscn
 res://scripts/GameManager.gd
+res://scripts/leaderboard_menu.gd
