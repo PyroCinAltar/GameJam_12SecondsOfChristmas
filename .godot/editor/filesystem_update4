@@ -1,1 +1,2 @@
-res://addons/talo/samples/authentication/assets/theme.tres
+res://scenes/game_scene.tscn
+res://scripts/LevelGenerator.gd

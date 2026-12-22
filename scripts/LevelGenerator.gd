@@ -12,6 +12,11 @@ signal player_hit_killbox
 @export var cabin_scene: PackedScene
 @export var christmas_tree_scene: PackedScene
 
+@export_group("Powerups")
+@export var powerup_pickup_scene: PackedScene
+@export var powerup_pool: Array[Resource]
+@export_range(0.0, 1.0) var powerup_spawn_chance: float = 0.2
+
 const CHUNK_W := 36
 const CHUNK_H := 24
 const CELL_W := 18
@@ -29,6 +34,7 @@ const BIOMES := [
 var generated_chunks := {}
 var last_player_chunk := Vector2i(99999, 99999)
 var spawn_props: Array[Node2D] = []
+var chunk_powerups := {}
 
 func _ready() -> void:
 	clear()
@@ -64,6 +70,12 @@ func reset_world() -> void:
 		if is_instance_valid(prop):
 			prop.queue_free()
 	spawn_props.clear()
+
+	for coord in chunk_powerups.keys():
+		for item in chunk_powerups[coord]:
+			if is_instance_valid(item):
+				item.queue_free()
+	chunk_powerups.clear()
 	
 	last_player_chunk = Vector2i(99999, 99999)
 	
@@ -106,6 +118,12 @@ func clear_chunk(chunk_coord: Vector2i) -> void:
 		for y in range(CHUNK_H):
 			erase_cell(base_tile + Vector2i(x, y))
 
+	if chunk_powerups.has(chunk_coord):
+		for item in chunk_powerups[chunk_coord]:
+			if is_instance_valid(item):
+				item.queue_free()
+		chunk_powerups.erase(chunk_coord)
+
 func get_biome_for_distance(dist: float, rng: RandomNumberGenerator) -> Dictionary:
 	var blended := dist + rng.randf_range(-0.3, 0.3)
 	var chosen := BIOMES[0]
@@ -145,7 +163,29 @@ func generate_chunk(chunk_coord: Vector2i) -> void:
 				var count := rng.randi_range(2, max_blocks)
 				var max_col := (CELL_W / 3) - count
 				var start_x := rng.randi_range(0, max_col) * 3
-				place_block_row(cell_origin + Vector2i(start_x, snap_y), count, y_off)
+				var row_start := cell_origin + Vector2i(start_x, snap_y)
+				place_block_row(row_start, count, y_off)
+
+				if rng.randf() < powerup_spawn_chance:
+					try_spawn_powerup(chunk_coord, row_start, count, rng)
+
+func try_spawn_powerup(chunk_coord: Vector2i, row_start: Vector2i, block_count: int, rng: RandomNumberGenerator) -> void:
+	if not powerup_pickup_scene or powerup_pool.is_empty():
+		return
+
+	var pickup := powerup_pickup_scene.instantiate() as Area2D
+	pickup.data = powerup_pool[rng.randi() % powerup_pool.size()]
+
+	var random_col := rng.randi_range(0, (block_count * 3) - 1)
+	var tile_h := float(tile_set.tile_size.y) if tile_set else 16.0
+	var top_surface_offset := Vector2(0.0, -tile_h * 0.5)
+
+	pickup.position = map_to_local(row_start + Vector2i(random_col, 0)) + top_surface_offset + Vector2(0.0, -8.0)
+	add_child(pickup)
+
+	if not chunk_powerups.has(chunk_coord):
+		chunk_powerups[chunk_coord] = []
+	chunk_powerups[chunk_coord].append(pickup)
 
 func spawn_starting_props(platform_start: Vector2i) -> void:
 	var tile_h := float(tile_set.tile_size.y) if tile_set else 16.0

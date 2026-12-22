@@ -1,7 +1,7 @@
 class_name PowerupData
 extends Resource
 
-enum Type { SPEED, DOUBLE_JUMP, SHIELD }
+enum Type { SPEED }
 
 @export var type: Type
 @export var icon: Texture2D
