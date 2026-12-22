@@ -1,2 +1,4 @@
 res://scenes/game_scene.tscn
 res://scripts/LevelGenerator.gd
+res://scenes/power_pickup.tscn
+res://assets/powerup/speed_powerup.tres

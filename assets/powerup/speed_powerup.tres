@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="PowerupData" format=3 uid="uid://8dto1uexaij8"]
 
+[ext_resource type="Texture2D" uid="uid://dq2xxpb0eynqu" path="res://assets/powerup/Powerups/SpeedPower.png" id="1_fhp6t"]
 [ext_resource type="Script" uid="uid://bd31wv5ctgfy2" path="res://scripts/powerup_data.gd" id="1_k02o8"]
 
 [resource]
 script = ExtResource("1_k02o8")
+icon = ExtResource("1_fhp6t")
+multiplier = 2.0
 metadata/_custom_type_script = "uid://bd31wv5ctgfy2"
