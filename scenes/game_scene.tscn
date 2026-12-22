@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://5gewilfar03a" path="res://assets/tiles/FinalTileSet.png" id="2_bw6k5"]
 [ext_resource type="PackedScene" uid="uid://cjq8rgvtgwtnd" path="res://scenes/power_pickup.tscn" id="4_rurhu"]
 [ext_resource type="Resource" uid="uid://8dto1uexaij8" path="res://assets/powerup/speed_powerup.tres" id="5_rurhu"]
+[ext_resource type="Resource" uid="uid://lppxpekjv7kh" path="res://assets/powerup/jump_powerup.tres" id="6_kk2rg"]
 [ext_resource type="Script" uid="uid://bx76csrx03rkk" path="res://scripts/LevelGenerator.gd" id="6_rvs2r"]
 [ext_resource type="Script" uid="uid://bqpwovyvva6gm" path="res://scripts/Player.gd" id="7_tqxxy"]
 
@@ -194,7 +195,7 @@ tile_set = SubResource("TileSet_24fmp")
 script = ExtResource("6_rvs2r")
 player = NodePath("../Player")
 powerup_pickup_scene = ExtResource("4_rurhu")
-powerup_pool = Array[Resource]([ExtResource("5_rurhu")])
+powerup_pool = Array[Resource]([ExtResource("5_rurhu"), ExtResource("6_kk2rg")])
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=2049972163]
 script = ExtResource("7_tqxxy")

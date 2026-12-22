@@ -6,3 +6,4 @@ res://scripts/power_pickup.gd
 res://scripts/character_body_2d.gd
 res://scripts/powerup_data.gd
 res://scripts/Player.gd
+res://assets/powerup/jump_powerup.tres

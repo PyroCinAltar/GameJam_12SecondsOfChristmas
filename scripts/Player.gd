@@ -10,6 +10,7 @@ var coyote_timer := 0.0
 var jumps_used := 0
 var max_distance := 0.0
 var speed_multiplier := 1.0
+var jump_multiplier := 1.0
 
 func _physics_process(delta: float) -> void:
 	if is_on_floor():
@@ -21,11 +22,11 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("ui_up"):
 		if coyote_timer > 0.0 and jumps_used == 0:
-			velocity.y = JUMP_VELOCITY
+			velocity.y = JUMP_VELOCITY * jump_multiplier
 			jumps_used = 1
 			coyote_timer = 0.0
 		elif jumps_used < MAX_JUMPS:
-			velocity.y = DOUBLE_JUMP_VELOCITY
+			velocity.y = DOUBLE_JUMP_VELOCITY * jump_multiplier
 			jumps_used += 1
 
 	if Input.is_action_just_released("ui_up") and velocity.y < 0.0:
@@ -41,9 +42,17 @@ func _physics_process(delta: float) -> void:
 		max_distance = current_dist
 
 func apply_powerup(data: Resource) -> void:
-	if data and data.get("type") == 0:
-		var mult: float = data.get("multiplier") if data.get("multiplier") else 1.5
-		var dur: float = data.get("duration") if data.get("duration") else 5.0
+	if not data:
+		return
+	var powerup_type: int = data.get("type") if data.get("type") != null else 0
+	var mult: float = data.get("multiplier") if data.get("multiplier") else 1.5
+	var dur: float = data.get("duration") if data.get("duration") else 5.0
+
+	if powerup_type == 0:
 		speed_multiplier = mult
 		await get_tree().create_timer(dur).timeout
 		speed_multiplier = 1.0
+	elif powerup_type == 1:
+		jump_multiplier = mult
+		await get_tree().create_timer(dur).timeout
+		jump_multiplier = 1.0

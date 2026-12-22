@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PowerupData" format=3 uid="uid://lppxpekjv7kh"]
+
+[ext_resource type="Script" uid="uid://bd31wv5ctgfy2" path="res://scripts/powerup_data.gd" id="1_nggnr"]
+[ext_resource type="Texture2D" uid="uid://c6kkk8vgqi4ms" path="res://assets/powerup/Powerups/JumpPower.png" id="1_pqari"]
+
+[resource]
+script = ExtResource("1_nggnr")
+type = 1
+icon = ExtResource("1_pqari")
+metadata/_custom_type_script = "uid://bd31wv5ctgfy2"
