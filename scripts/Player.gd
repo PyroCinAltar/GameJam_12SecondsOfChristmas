@@ -9,6 +9,7 @@ const MAX_JUMPS := 2
 var coyote_timer := 0.0
 var jumps_used := 0
 var max_distance := 0.0
+var speed_multiplier := 1.0
 
 func _physics_process(delta: float) -> void:
 	if is_on_floor():
@@ -31,10 +32,18 @@ func _physics_process(delta: float) -> void:
 		velocity.y *= 0.5
 
 	var direction := Input.get_axis("ui_left", "ui_right")
-	velocity.x = direction * SPEED
+	velocity.x = direction * SPEED * speed_multiplier
 
 	move_and_slide()
 
 	var current_dist := global_position.length() / 48.0
 	if current_dist > max_distance:
 		max_distance = current_dist
+
+func apply_powerup(data: Resource) -> void:
+	if data and data.get("type") == 0:
+		var mult: float = data.get("multiplier") if data.get("multiplier") else 1.5
+		var dur: float = data.get("duration") if data.get("duration") else 5.0
+		speed_multiplier = mult
+		await get_tree().create_timer(dur).timeout
+		speed_multiplier = 1.0

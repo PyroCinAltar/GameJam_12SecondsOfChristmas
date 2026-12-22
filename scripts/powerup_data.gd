@@ -5,5 +5,5 @@ enum Type { SPEED }
 
 @export var type: Type
 @export var icon: Texture2D
-@export var duration: float = 5.0
-@export var multiplier: float = 1.5
+@export var duration: float = 1.0
+@export var multiplier: float = 2.0
