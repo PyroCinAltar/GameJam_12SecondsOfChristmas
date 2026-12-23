@@ -34,8 +34,10 @@ layout_mode = 2
 
 [node name="Back" type="Button" parent="." unique_id=1370638778]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = 484.0
+offset_top = 136.0
+offset_right = 529.0
+offset_bottom = 167.0
 text = "Back"
 
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
