@@ -1,4 +1,4 @@
-res://addons/talo/samples/authentication/assets/theme.tres::53eee06dffbf84a4665cbcdd0a5c8dd6::1797955137::res://.godot/exported/133200997/export-d353f539ca82d56096549c0f19429425-theme.res
+res://addons/talo/samples/authentication/assets/theme.tres::53eee06dffbf84a4665cbcdd0a5c8dd6::1797984456::res://.godot/exported/133200997/export-d353f539ca82d56096549c0f19429425-theme.res
 res://addons/talo/samples/authentication/states/change_email.tscn::58ee2ee04a6fd030ce996260afca30f7::1797798277::res://.godot/exported/133200997/export-123c38d625a9de0deaedf09ef2ddbabe-change_email.scn
 res://addons/talo/samples/authentication/states/change_identifier.tscn::7f959cfee7a792b80f02d1a9b305b7e8::1797798277::res://.godot/exported/133200997/export-453f683ad962aa9a8977ba85e04c70d2-change_identifier.scn
 res://addons/talo/samples/authentication/states/change_password.tscn::a8078c2199726d70bc28f603262b7705::1797798277::res://.godot/exported/133200997/export-e66d79f2d6a2b0fa464004cdf3f55ca6-change_password.scn
@@ -31,5 +31,5 @@ res://scenes/leaderboard_menu.tscn::a5dde7718aeb765b275e5e26022dca4f::1797984157
 res://scenes/menu.tscn::f1a9ded0e3cc29217469d7c7e1437b9c::1797978951::res://.godot/exported/133200997/export-1ce5c86e8ca186dcaaeaa8726f1268db-menu.scn
 res://scenes/music_player.tscn::0dbc9bcb2c7cd8a470a3096afdc7a7c6::1797797132::res://.godot/exported/133200997/export-5d3197c3b72425a9cd60dfab9cf23089-music_player.scn
 res://scenes/options_menu.tscn::16b900174c182f1f0230a2b75d9306ca::1797984157::res://.godot/exported/133200997/export-3f3f0a55366671792f60b5e27257c793-options_menu.scn
-res://scenes/power_pickup.tscn::b322e2d51ccc58fe8847b5819789e95b::1797978494::res://.godot/exported/133200997/export-ab9822ec138f52a593d693a5ed7feaac-power_pickup.scn
+res://scenes/power_pickup.tscn::b322e2d51ccc58fe8847b5819789e95b::1797984456::res://.godot/exported/133200997/export-ab9822ec138f52a593d693a5ed7feaac-power_pickup.scn
 res://scenes/snow.tscn::575ae4cbf1262aead7fe25b9473bc52a::1797807914::res://.godot/exported/133200997/export-5ad8f0f1da9b4eb72c6f3529da6735e9-snow.scn
